@@ -2,6 +2,7 @@
 import json
 import os
 from runtime.http import request
+from runtime import replay
 
 
 TOOLS = [
@@ -18,6 +19,8 @@ TOOLS = [
 
 def complete(messages):
     backend = os.getenv("LLM_BACKEND", "mock")
+    if backend == "replay":
+        return replay.replay(messages, TOOLS)
     if backend == "mock":
         # A transparent scripted double for infrastructure tests, not a quality score.
         last = messages[-1]
@@ -32,7 +35,7 @@ def complete(messages):
                     "name": call["tool"], "arguments": json.dumps(call["arguments"])}}
                 for i, call in enumerate(calls)]}, {}
         return {"role": "assistant", "content": "Mock ready. Use the BAF runner or configure OpenRouter."}, {}
-    if backend != "openrouter":
+    if backend not in {"openrouter", "record"}:
         raise ValueError("unknown LLM_BACKEND")
     response = request("https://openrouter.ai/api/v1", "/chat/completions", {
         "model": os.environ["LLM_MODEL"], "messages": messages, "tools": TOOLS,
@@ -43,4 +46,8 @@ def complete(messages):
     if choice.get("finish_reason") not in ("stop", "tool_calls"):
         raise ValueError("incomplete LLM response")
     msg = choice["message"]
-    return {k: msg[k] for k in ("role", "content", "tool_calls") if k in msg}, response.get("usage", {})
+    message = {k: msg[k] for k in ("role", "content", "tool_calls") if k in msg}
+    usage = response.get("usage", {})
+    if backend == "record":
+        replay.record(messages, TOOLS, response.get("model", os.environ["LLM_MODEL"]), message, usage)
+    return message, usage

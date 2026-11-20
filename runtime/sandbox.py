@@ -13,9 +13,14 @@ from runtime.http import APIError, server
 
 
 class Sandbox:
-    def __init__(self, root):
+    def __init__(self, root, *, ephemeral=False):
         self.root = Path(root).resolve()
-        self.root.mkdir(parents=True, exist_ok=True)
+        self.ephemeral = ephemeral
+        if ephemeral:
+            self.root.mkdir(parents=True, exist_ok=True)
+        elif not self.root.is_dir():
+            raise ValueError("client workdir must already exist")
+        self.client_workdir_released = False
         self.session = None
         self.lock = threading.RLock()
         self.process = None
@@ -44,6 +49,8 @@ class Sandbox:
             raise ValueError("session id")
         with self.lock:
             if operation == "provision":
+                if self.client_workdir_released:
+                    raise APIError(409, "replace the released client mount and recreate the sandbox")
                 if self.session not in (None, sid):
                     raise APIError(409, "v0 supports one session")
                 if self.session is None:
@@ -64,11 +71,15 @@ class Sandbox:
             if operation == "release":
                 if self.busy:
                     raise APIError(409, "cancel and await result before release")
-                for child in self.root.iterdir():
-                    if child.is_dir() and not child.is_symlink():
-                        shutil.rmtree(child)
-                    else:
-                        child.unlink()
+                if self.ephemeral:
+                    for child in self.root.iterdir():
+                        if child.is_dir() and not child.is_symlink():
+                            shutil.rmtree(child)
+                        else:
+                            child.unlink()
+                else:
+                    # A static bind still points at the old client's files.
+                    self.client_workdir_released = True
                 self.session = None
                 self.results.clear()
                 return {"released": True}
@@ -157,6 +168,28 @@ class Sandbox:
                 pass
 
 
+def configured_sandbox():
+    root = Path(os.getenv("WORK_ROOT", "/work")).resolve()
+    mode = os.getenv("WORKDIR_MODE", "client")
+    if mode == "client":
+        return Sandbox(root)
+    if mode != "ephemeral":
+        raise ValueError("WORKDIR_MODE must be client or ephemeral")
+    # Compose gives this container a private tmpfs and private mount propagation.
+    # Refuse a stale ephemeral setting if someone replaces /work with a bind or SSHFS.
+    mounts = Path("/proc/self/mountinfo").read_text().splitlines()
+    work_mounts = []
+    for line in mounts:
+        mount, filesystem = line.split(" - ", 1)
+        fields = mount.split()
+        target = Path(re.sub(r"\\([0-7]{3})", lambda m: chr(int(m[1], 8)), fields[4]))
+        if target.is_relative_to(root):
+            work_mounts.append((target, fields[3], filesystem.split()[0]))
+    if work_mounts != [(root, "/", "tmpfs")]:
+        raise ValueError("ephemeral workdir requires a dedicated tmpfs without nested mounts")
+    return Sandbox(root, ephemeral=True)
+
+
 if __name__ == "__main__":
-    sandbox = Sandbox(os.getenv("WORK_ROOT", "/work"))
+    sandbox = configured_sandbox()
     server(("0.0.0.0", 8001), sandbox.dispatch, os.environ["SANDBOX_TOKEN"]).serve_forever()

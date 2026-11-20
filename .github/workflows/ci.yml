@@ -9,8 +9,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: sh scripts/ci.sh
-      - run: docker compose config --quiet
-      - run: docker compose up --build --wait
-      - run: python -m baf.runner --mode smoke
-      - if: always()
-        run: docker compose down -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-baf
+          path: results/smoke.jsonl
+          if-no-files-found: ignore

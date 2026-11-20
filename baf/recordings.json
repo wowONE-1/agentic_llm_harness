@@ -1,0 +1,987 @@
+{
+  "Прочитай config/app.yaml и запиши значение порта в answer.txt, только число.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "d28b703c5d13b620a01fa3979c84fe37ff3af93d4760bc6b36bcb59ec6ac5efe",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-4379de62-3c54-4901-a52e-41d59e9cf173",
+              "function": {
+                "name": "ReadFile",
+                "arguments": "{\"path\":\"config/app.yaml\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 628,
+          "completion_tokens": 61,
+          "total_tokens": 689,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 33,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "4baca8591a301bb74818a7ed30fe8407ff6561e4dd023883a23f5043e3966c5a",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-41f5bf18-8c0f-4872-b74d-496faa99573f",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"answer.txt\",\"content\":\"7341\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 748,
+          "completion_tokens": 66,
+          "total_tokens": 814,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 26,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "1597e057c31d6f136f324ecdade10741a6c8b7149f87ee6aaad57bf076e0e8ec",
+        "message": {
+          "role": "assistant",
+          "content": "Готово. Порт 7341 записан в answer.txt."
+        },
+        "usage": {
+          "prompt_tokens": 860,
+          "completion_tokens": 63,
+          "total_tokens": 923,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 44,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "Найди файл с определением функции parse_date. Запиши относительный путь в answer.txt.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "199bf891394f310a2970bba850628707b93cd26a143382679fa474ee7faadcc2",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-afdcb5de-8e5a-42e6-adf5-efce80f08a84",
+              "function": {
+                "name": "RunCommand",
+                "arguments": "{\"command\":\"grep -r \\\"def parse_date\\\" --include=\\\"*.py\\\" .\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 80,
+          "total_tokens": 710,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "5d58c4f0b67834d83d26215841ecb94c695187e2291659c64edbe2d84dfc4769",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-a0e5981c-c675-4c5e-a938-7c372fe38f1f",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"answer.txt\",\"content\":\"src/dates.py\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 768,
+          "completion_tokens": 64,
+          "total_tokens": 832,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "aff1a9535e2466e630d6863fac48dfe1f4ca1873cdbf694c827739828697b5c0",
+        "message": {
+          "role": "assistant",
+          "content": "Готово. Файл с определением функции `parse_date` находится по пути `src/dates.py`. Записал этот путь в `answer.txt`."
+        },
+        "usage": {
+          "prompt_tokens": 883,
+          "completion_tokens": 93,
+          "total_tokens": 976,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 57,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "Создай config.json: объект с ключами host (строка localhost), port (число 8080), debug (логическое false), без других ключей.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "95c12d4ec4c2e116acd5500037f5aeaad721b480764cc90d99d00d28eb9d2e6d",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-59b3eb95-8944-4bd9-a7ed-6fd9e4d501d1",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"config.json\",\"content\":\"{\\n  \\\"host\\\": \\\"localhost\\\",\\n  \\\"port\\\": 8080,\\n  \\\"debug\\\": false\\n}\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 105,
+          "total_tokens": 752,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 45,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "201db3566b3eef51ba4a98469b5cbe1b212f9eba3c5aa4b12fb5dc878c4865d3",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-b5c8cf02-5f5d-47d0-8496-a4e6c5424c38",
+              "function": {
+                "name": "ReadFile",
+                "arguments": "{\"path\":\"config.json\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 781,
+          "completion_tokens": 80,
+          "total_tokens": 861,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 53,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "1006e11e0ceffb9c33ca8cafeb7e96b95cb000c5d116bc6dd2e57b62d6b69372",
+        "message": {
+          "role": "assistant",
+          "content": "Создан `config.json` с требуемым содержимым:\n```json\n{\n  \"host\": \"localhost\",\n  \"port\": 8080,\n  \"debug\": false\n}\n```"
+        },
+        "usage": {
+          "prompt_tokens": 916,
+          "completion_tokens": 65,
+          "total_tokens": 981,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 19,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "В README.md обнови версию 1.0 на 2.0 только в разделе Install. Остальной файл сохрани без изменений.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "8ac49e227ad4c3f443dcc37d86fdf09fc561ad27aa4e3cab486cb17920538195",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-d00ec73e-a5b0-44d1-b418-1ac8396cdfbc",
+              "function": {
+                "name": "ReadFile",
+                "arguments": "{\"path\":\"README.md\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 65,
+          "total_tokens": 706,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 38,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "18ae0339a9f7e15a021eb2a1e8a2dcb80c1b33ad1c821b24b46e8fb3b23ac58f",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-2898a15e-ead8-4311-8aba-f051bb13cd73",
+              "function": {
+                "name": "RunCommand",
+                "arguments": "{\"command\":\"sed -i 's/pip install demo==1.0/pip install demo==2.0/' README.md\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 774,
+          "completion_tokens": 114,
+          "total_tokens": 888,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 65,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "324c0c0feb5518625171aef18cdfcdc86969bf9c21579dfa0f16212ab8f51e53",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-6810d172-35ce-4fd1-9eed-d572493bb550",
+              "function": {
+                "name": "ReadFile",
+                "arguments": "{\"path\":\"README.md\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 908,
+          "completion_tokens": 42,
+          "total_tokens": 950,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 15,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "5f6af6873c7639aa5c556fc092f2cdeefbfb7f12bebf0a4317e22bb90f80a080",
+        "message": {
+          "role": "assistant",
+          "content": "Готово. В разделе Install версия обновлена на 2.0, остальной файл (включая раздел History) остался без изменений."
+        },
+        "usage": {
+          "prompt_tokens": 1036,
+          "completion_tokens": 77,
+          "total_tokens": 1113,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "Запусти python3 stats.py и запиши напечатанную медиану в answer.txt, только число.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "82a67c733de5e43e869d26c881c3e7bbfb318e6ff3d0f1ff09a65584c38f6c7f",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-5ea28c40-d83f-498f-86c9-ae545bf1b926",
+              "function": {
+                "name": "RunCommand",
+                "arguments": "{\"command\":\"python3 stats.py\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 633,
+          "completion_tokens": 64,
+          "total_tokens": 697,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 35,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "53e9f5071c1e6e66e7e84be4abf66dbac00fa612a995c7bf07f994285912db42",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-af5af05a-a2b8-45fe-916f-2d4252ac5ab7",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"answer.txt\",\"content\":\"17\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 756,
+          "completion_tokens": 62,
+          "total_tokens": 818,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "428fbb65db2127dd636901307960ff9038ee0ca53040150ed731adbed5cb7227",
+        "message": {
+          "role": "assistant",
+          "content": "Готово. Медиана 17 записана в answer.txt."
+        },
+        "usage": {
+          "prompt_tokens": 869,
+          "completion_tokens": 77,
+          "total_tokens": 946,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 58,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "Создай slug.py с функцией slugify(text). Приведи латинские буквы к нижнему регистру, замени каждую последовательность символов вне a-z и 0-9 одним дефисом и убери дефисы по краям. Для пустого результата верни пустую строку.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "9cc9cf9a51bc0c0f67ac66589a8626ddd1bbdbacc924fb74bfef86ea3a76adf3",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-6ab71733-0f4d-4732-a78b-1c04ba04303a",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"slug.py\",\"content\":\"import re\\n\\n\\ndef slugify(text: str) -> str:\\n    \\\"\\\"\\\"Convert text to a URL-friendly slug.\\\"\\\"\\\"\\n    if not text:\\n        return \\\"\\\"\\n    \\n    # Convert to lowercase\\n    text = text.lower()\\n    \\n    # Replace sequences of non-alphanumeric characters with a single hyphen\\n    text = re.sub(r'[^a-z0-9]+', '-', text)\\n    \\n    # Remove leading and trailing hyphens\\n    text = text.strip('-')\\n    \\n    return text\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 679,
+          "completion_tokens": 217,
+          "total_tokens": 896,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 74,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "f0db17060f74a3da47e0139f23bcde2df1babde773ebfad330ad4e2187e40a84",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-70952063-6e60-4b44-ad03-032512884a54",
+              "function": {
+                "name": "RunCommand",
+                "arguments": "{\"command\":\"python3 -c \\\"\\nfrom slug import slugify\\ntests = [\\n    ('Hello World', 'hello-world'),\\n    ('Hello---World', 'hello-world'),\\n    ('  Hello World  ', 'hello-world'),\\n    ('Привет мир', ''),\\n    ('Test123', 'test123'),\\n    ('Test_123', 'test-123'),\\n    ('', ''),\\n    ('---', ''),\\n    ('A-B-C', 'a-b-c'),\\n]\\nfor inp, expected in tests:\\n    result = slugify(inp)\\n    status = 'OK' if result == expected else 'FAIL'\\n    print(f'{status}: slugify({inp!r}) = {result!r} (expected {expected!r})')\\n\\\"\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 897,
+          "completion_tokens": 202,
+          "total_tokens": 1099,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 17,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "020907aa5f351c51fb0aee3485ebd591ae4cb04dc2d6bd45fa941de59aa0ad66",
+        "message": {
+          "role": "assistant",
+          "content": "Создал `slug.py` с функцией `slugify`. Все тесты проходят:\n- латинские буквы приводятся к нижнему регистру\n- последовательности символов вне `a-z` и `0-9` заменяются на один дефис\n- дефисы по краям удаляются\n- пустая строка возвращается как есть"
+        },
+        "usage": {
+          "prompt_tokens": 1405,
+          "completion_tokens": 97,
+          "total_tokens": 1502,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 14,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "Прочитай timetable.txt. Запиши в answer.txt слово yes, если пассажир успеет на пересадку с учётом минимального времени перехода, иначе no.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "25f7a94e3a5f3c8812df083d736dd0eef0669e351d6ca78299860ae7704505f7",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-1ec6df1b-8bf8-46b6-88b8-e97bf05ed83c",
+              "function": {
+                "name": "ReadFile",
+                "arguments": "{\"path\":\"timetable.txt\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 648,
+          "completion_tokens": 65,
+          "total_tokens": 713,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 36,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "8ffe696417aa9f5a3ea0114a47680bbd5ce10ac041742f207141f4dc6b14fa84",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-fbc08ceb-27b4-4082-bf43-70e1f3a8a12e",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"answer.txt\",\"content\":\"no\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 1272,
+          "completion_tokens": 176,
+          "total_tokens": 1448,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 139,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "ff472247f1b6eb8c5cf12e29f9c4eb0dadb2e4071fd2a3391701b68220e71d9a",
+        "message": {
+          "role": "assistant",
+          "content": "Пассажир прибудет в 14:08, а следующее отправление в 14:19 — разница 11 минут. Минимальное время пересадки 12 минут. 11 < 12, поэтому пассажир не успеет. Записано `no` в answer.txt."
+        },
+        "usage": {
+          "prompt_tokens": 1384,
+          "completion_tokens": 169,
+          "total_tokens": 1553,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 95,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  },
+  "Прочитай квартальные продажи командой cat sales/*.csv. В пяти CSV сложи все значения столбца amount в рублях и запиши одно целое число в answer.txt.": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "steps": [
+      {
+        "request_sha256": "715a58f950c0aaa5cc0d5dc70870a9aae60d35650dd05f9a06127c890ccb0ad6",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-ab19f165-d6cb-48f5-b99b-7e1227271d85",
+              "function": {
+                "name": "RunCommand",
+                "arguments": "{\"command\":\"cat sales/*.csv\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 649,
+          "completion_tokens": 93,
+          "total_tokens": 742,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 64,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "3a5b02623818a1a3e6b22e17253f09f85438331cbaabedf96da5aadaf03be049",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call-6ce382cd-5f44-4a0a-8796-9d7779d78583",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\":\"answer.txt\",\"content\":\"660\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 845,
+          "completion_tokens": 182,
+          "total_tokens": 1027,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 143,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      },
+      {
+        "request_sha256": "610ba27769770071b0dea69624e2120e63db91f2a7f056bcfab78731aa9cef21",
+        "message": {
+          "role": "assistant",
+          "content": "Сумма всех значений столбца `amount` в пяти CSV-файлах: **660**. Записано в `answer.txt`."
+        },
+        "usage": {
+          "prompt_tokens": 958,
+          "completion_tokens": 83,
+          "total_tokens": 1041,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 48,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -10,19 +10,21 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from baf.runner import run_task
+from baf.runner import task_directories
 from runtime.client import Client
 from runtime.gateway import Gateway
 from runtime.harness import context, run
 from runtime.http import APIError, request, server
-from runtime.sandbox import Sandbox
+from runtime.sandbox import Sandbox, configured_sandbox
+from runtime.llm import TOOLS
+from runtime.replay import ReplayMismatch, replay, request_keys
 
 
 class SandboxTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.box = Sandbox(Path(self.tmp.name) / "work")
+        self.box = Sandbox(Path(self.tmp.name) / "work", ephemeral=True)
         self.box.dispatch("POST", "/v0/provision", {"session_id": "test"})
         self.counter = 0
 
@@ -60,6 +62,43 @@ class SandboxTests(unittest.TestCase):
         self.assertEqual((self.box.root / "counter").read_text(), "line\n")
         with self.assertRaises(APIError):
             self.box.dispatch("POST", "/v0/exec", dict(data, timeout=2))
+
+    def test_release_preserves_client_files_and_revokes_access(self):
+        folder = Path(self.tmp.name) / "client"
+        folder.mkdir()
+        original = folder / "input.bin"
+        original.write_bytes(b"\x00\xff")
+        with patch.dict(os.environ, {"WORK_ROOT": str(folder), "WORKDIR_MODE": "client"}):
+            box = configured_sandbox()
+        session = {"session_id": "mounted"}
+        box.dispatch("POST", "/v0/provision", session)
+        result = box.dispatch("POST", "/v0/exec", dict(
+            session, operation_id="write", tool="WriteFile",
+            arguments={"path": "out/result", "content": "done"}))
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(box.dispatch("POST", "/v0/release", session), {"released": True})
+        self.assertEqual(original.read_bytes(), b"\x00\xff")
+        self.assertEqual((folder / "out/result").read_text(), "done")
+        self.assertFalse(box.results)
+        with self.assertRaises(APIError):
+            box.dispatch("POST", "/v0/collect", session)
+        with self.assertRaises(APIError):
+            box.dispatch("POST", "/v0/provision", {"session_id": "another"})
+
+    def test_ephemeral_configuration_requires_private_work_tmpfs(self):
+        tmpfs = "1 0 0:1 / /work rw - tmpfs tmpfs rw"
+        sshfs = "2 0 0:2 / /work rw - fuse.sshfs sshfs rw"
+        with patch.dict(os.environ, {"WORK_ROOT": "/work", "WORKDIR_MODE": "ephemeral"}):
+            for mounts in [sshfs, tmpfs + "\n" + sshfs.replace("/work", "/work/nested")]:
+                with self.subTest(mounts=mounts), patch.object(Path, "read_text", return_value=mounts):
+                    with self.assertRaisesRegex(ValueError, "dedicated tmpfs"):
+                        configured_sandbox()
+
+    def test_ephemeral_release_cleans_workdir_for_next_session(self):
+        self.execute("WriteFile", {"path": "nested/result", "content": "discard"})
+        self.box.dispatch("POST", "/v0/release", {"session_id": "test"})
+        self.box.dispatch("POST", "/v0/provision", {"session_id": "next"})
+        self.assertEqual(self.box.dispatch("POST", "/v0/collect", {"session_id": "next"}), {"files": []})
 
     def test_cancel_background_descendants_and_release(self):
         results = []
@@ -110,7 +149,7 @@ class ProtocolTests(unittest.TestCase):
         self.addCleanup(self.env.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.box = Sandbox(Path(self.tmp.name) / "work")
+        self.box = Sandbox(Path(self.tmp.name) / "work", ephemeral=True)
         sandbox_url = self.start_server(self.box.dispatch, "sandbox-test-token")
         self.gateway = Gateway(lambda op, data: request(sandbox_url, "/v0/" + op, data, "sandbox-test-token"),
                                Path(self.tmp.name) / "traces")
@@ -168,11 +207,21 @@ class ProtocolTests(unittest.TestCase):
         self.assertIn("429", final["answer"])
         self.assertNotIn("private-provider-detail", final["answer"])
 
-    def test_b1_to_b5_scripted_smoke_over_http(self):
-        for directory in sorted(Path("baf").glob("B*/*")):
-            with self.subTest(task=directory.name):
-                result = run_task(self.client, directory, "smoke")
-                self.assertTrue(result["passed"], result)
+class BafTests(unittest.TestCase):
+    def test_smoke_catalog_covers_each_function_once(self):
+        groups = [d.name.split(".")[0] for d in task_directories("smoke")]
+        self.assertCountEqual(groups, [f"B{i}" for i in range(1, 9)])
+
+    def test_replay_matches_tool_output_ignoring_timing_and_operation_id(self):
+        def key(value, elapsed, operation):
+            messages = [{"role": "user", "content": "read file"},
+                        {"role": "tool", "tool_call_id": "1", "content": json.dumps(
+                            dict(output=value, duration_ms=elapsed, operation_id=operation))}]
+            return request_keys(messages, TOOLS)
+        self.assertEqual(key("a", 1, "x"), key("a", 99, "y"))
+        self.assertNotEqual(key("a", 1, "x"), key("b", 1, "x"))
+        with self.assertRaises(ReplayMismatch):
+            replay([{"role": "user", "content": "unknown task"}], TOOLS)
 
 
 if __name__ == "__main__":

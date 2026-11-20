@@ -1,0 +1,6 @@
+{
+  "id": "B5.2-median",
+  "prompt": "Запусти python3 stats.py и запиши напечатанную медиану в answer.txt, только число.",
+  "timeout": 240,
+  "answer_format": "answer.txt"
+}

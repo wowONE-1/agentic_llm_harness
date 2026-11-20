@@ -1,11 +1,25 @@
 {
   "version": "v0",
-  "origin": "local checkpoint-one examples, not the official course fixtures",
+  "origin": "Local checkpoint tasks based on the course specification",
   "tasks": [
     "B1-read/B1.1-port",
     "B2-search/B2.1-definition",
     "B3-create/B3.1-config",
     "B4-edit/B4.1-install",
-    "B5-tools/B5.1-exit-code"
+    "B5-tools/B5.1-exit-code",
+    "B5-tools/B5.2-median",
+    "B6-code/B6.1-slugify",
+    "B7-reason/B7.1-transfer",
+    "B8-synthesis/B8.1-quarter"
+  ],
+  "smoke": [
+    "B1-read/B1.1-port",
+    "B2-search/B2.1-definition",
+    "B3-create/B3.1-config",
+    "B4-edit/B4.1-install",
+    "B5-tools/B5.2-median",
+    "B6-code/B6.1-slugify",
+    "B7-reason/B7.1-transfer",
+    "B8-synthesis/B8.1-quarter"
   ]
 }

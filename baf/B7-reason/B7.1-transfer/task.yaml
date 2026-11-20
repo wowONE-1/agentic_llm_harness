@@ -1,0 +1,6 @@
+{
+  "id": "B7.1-transfer",
+  "prompt": "Прочитай timetable.txt. Запиши в answer.txt слово yes, если пассажир успеет на пересадку с учётом минимального времени перехода, иначе no.",
+  "timeout": 240,
+  "answer_format": "answer.txt"
+}

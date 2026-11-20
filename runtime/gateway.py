@@ -8,6 +8,7 @@ import uuid
 from urllib.error import HTTPError, URLError
 
 from runtime import harness
+from runtime.replay import ReplayMismatch
 from runtime.http import APIError, request, server
 
 
@@ -44,6 +45,8 @@ class Gateway:
                     session_id=self.session, operation_id=op, tool=tool,
                     arguments=args, timeout=10)),
                 self.emit, self.cancelled)
+        except ReplayMismatch as error:
+            status, answer = "error", str(error)
         except HTTPError as error:
             status, answer = "transport_error", f"Upstream HTTP {error.code}; no automatic command retry"
             error.close()

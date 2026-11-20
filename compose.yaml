@@ -1,9 +1,9 @@
 services:
-  gateway:
+  gateway: &gateway
     build: .
     command: [python, -m, runtime.gateway]
-    ports: ["127.0.0.1:8000:8000"]
-    environment:
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8000}:8000"]
+    environment: &gateway-env
       GATEWAY_TOKEN: ${GATEWAY_TOKEN:-dev-gateway-change-me}
       SANDBOX_TOKEN: ${SANDBOX_TOKEN:-dev-sandbox-change-me}
       LLM_BACKEND: ${LLM_BACKEND:-mock}
@@ -11,6 +11,8 @@ services:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       MEMORY_TURNS: ${MEMORY_TURNS:-2}
       MAX_STEPS: ${MAX_STEPS:-8}
+    volumes:
+      - ./baf:/app/baf:ro
     networks: [control, llm]
     depends_on:
       sandbox:
@@ -29,17 +31,35 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  # CI starts this gateway and its sandbox in a separate Compose project.
+  smoke:
+    <<: *gateway
+    profiles: [smoke]
+    ports: []
+    networks: [control]
+    environment:
+      <<: *gateway-env
+      LLM_BACKEND: replay
+      LLM_MODEL: ""
+      OPENROUTER_API_KEY: ""
+
   sandbox:
     build: .
     command: [python, -m, runtime.sandbox]
     environment:
+      WORKDIR_MODE: ${WORKDIR_MODE:-ephemeral}
       SANDBOX_TOKEN: ${SANDBOX_TOKEN:-dev-sandbox-change-me}
     networks: [control]
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
+    volumes:
+      - type: volume
+        source: ${WORKDIR_MODE:-ephemeral}
+        target: /work
+        volume:
+          nocopy: true
     tmpfs:
-      - /work:size=32m,uid=10001,gid=10001,mode=0700
       - /tmp:size=16m,uid=10001,gid=10001
     mem_limit: 128m
     cpus: 0.5
@@ -53,3 +73,16 @@ networks:
   control:
     internal: true
   llm: {}
+volumes:
+  ephemeral:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=32m,uid=10001,gid=10001,mode=0700
+  client:
+    driver: local
+    driver_opts:
+      type: none
+      device: /home/ubuntu/cp2-mount
+      o: bind

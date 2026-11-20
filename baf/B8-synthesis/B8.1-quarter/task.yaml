@@ -1,0 +1,6 @@
+{
+  "id": "B8.1-quarter",
+  "prompt": "Прочитай квартальные продажи командой cat sales/*.csv. В пяти CSV сложи все значения столбца amount в рублях и запиши одно целое число в answer.txt.",
+  "timeout": 240,
+  "answer_format": "answer.txt"
+}
