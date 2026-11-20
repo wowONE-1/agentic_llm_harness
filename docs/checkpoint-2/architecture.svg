@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 866" width="1480" height="866" role="img" aria-labelledby="title desc"><title id="title">Среда исполнения агента — схема ЧП2</title><desc id="desc">CLI идёт через SSH к gateway. Харнес вызывает модель и sandbox. Путь файлов отдельно соединяет /work с папкой Mac через bind, SSHFS и rclone.</desc>
+<defs>
+<marker id="api" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#265c92"/></marker>
+<marker id="fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16725a"/></marker>
+<marker id="local" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5a6876"/></marker>
+</defs>
+<rect x="0" y="0" width="1480" height="866" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="30" y="42" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#152c40">Среда исполнения агента</text>
+<text x="30" y="72" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#152c40">Стенд ЧП2   /   клиент на Mac, два контейнера в Ubuntu-ВМ cp2</text>
+<rect x="26" y="99" width="292" height="684" rx="10" fill="#f5f8fb" stroke="#b9c9d5" stroke-width="1.6"/>
+<rect x="344" y="99" width="814" height="684" rx="10" fill="#f6f8fa" stroke="#afbdcb" stroke-width="1.6"/>
+<text x="43" y="132" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#152c40">Mac  ·  клиент</text>
+<text x="361" y="132" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#152c40">Ubuntu cp2  ·  Docker Compose</text>
+<rect x="368" y="154" width="767" height="239" rx="10" fill="#edf4fb" stroke="#a5bfd8" stroke-width="1.6"/>
+<text x="384" y="184" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265c92">Контейнер gateway</text>
+<rect x="45" y="210" width="246" height="87" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="58" y="237" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">Python CLI</text>
+<text x="58" y="262" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">сообщение, cancel</text>
+<text x="58" y="282" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">опрос событий по seq</text>
+<rect x="387" y="210" width="192" height="87" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="400" y="237" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">Gateway</text>
+<text x="400" y="262" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">проверка токена</text>
+<text x="400" y="282" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">сессия, run, события</text>
+<rect x="631" y="210" width="200" height="87" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="644" y="237" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">Харнес</text>
+<text x="644" y="262" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">контекст, цикл</text>
+<text x="644" y="282" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">выбор и вызов тулов</text>
+<rect x="883" y="210" width="230" height="87" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="896" y="237" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">LLM-прокси</text>
+<text x="896" y="262" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">mock / replay</text>
+<text x="896" y="282" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">openrouter / record</text>
+<rect x="1200" y="210" width="253" height="87" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="1213" y="237" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">OpenRouter</text>
+<text x="1213" y="262" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">HTTPS, запрос к модели</text>
+<text x="1213" y="282" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">ответ и usage</text>
+<path d="M293 249 H385" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)"/>
+<path d="M581 249 H629" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)"/>
+<path d="M833 249 H881" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)"/>
+<path d="M1115 249 H1198" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)" stroke-dasharray="6 5"/>
+<text x="49" y="333" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265c92">SSH -L</text>
+<text x="49" y="357" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152c40">Mac 18080 → ВМ 8000</text>
+<text x="49" y="381" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#152c40">HTTP /v0 · Bearer</text>
+<rect x="386" y="313" width="291" height="66" rx="10" fill="white" stroke="#5a6876" stroke-width="1.6"/>
+<text x="399" y="340" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#5a6876">RAM и /traces</text>
+<text x="399" y="365" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">контекст, события и JSONL</text>
+<path d="M480 298 V311" fill="none" stroke="#5a6876" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#local)"/>
+<text x="1199" y="331" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265c92">Внешний провайдер</text>
+<text x="1199" y="356" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">Только для живого вызова</text>
+<text x="1199" y="377" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">и записи. Демо mount</text>
+<text x="1199" y="398" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">использует mock.</text>
+<rect x="603" y="439" width="532" height="211" rx="10" fill="#edf4fb" stroke="#a5bfd8" stroke-width="1.6"/>
+<text x="750" y="466" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#265c92">Контейнер sandbox  ·  control network</text>
+<rect x="624" y="482" width="211" height="92" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="637" y="509" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">Менеджер sandbox</text>
+<text x="637" y="534" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">HTTP-сервис :8001</text>
+<text x="637" y="554" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">provision / exec / release</text>
+<rect x="881" y="482" width="232" height="92" rx="10" fill="white" stroke="#265c92" stroke-width="1.6"/>
+<text x="894" y="509" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#265c92">Исполнитель</text>
+<text x="894" y="534" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">ReadFile / WriteFile</text>
+<text x="894" y="554" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">shell для RunCommand</text>
+<path d="M731 298 V480" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)"/>
+<text x="746" y="422" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#265c92">HTTP /v0 · tool, args, result</text>
+<path d="M837 525 H879" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)"/>
+<rect x="881" y="587" width="232" height="54" rx="10" fill="white" stroke="#16725a" stroke-width="1.6"/>
+<text x="894" y="614" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#16725a">/work</text>
+<path d="M993 575 V585" fill="none" stroke="#16725a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fs)" marker-start="url(#fs)"/>
+<text x="619" y="607" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">UID 10001, cap_drop ALL</text>
+<text x="619" y="628" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">read-only root, лимиты Docker</text>
+<rect x="45" y="467" width="246" height="81" rx="10" fill="white" stroke="#16725a" stroke-width="1.6"/>
+<text x="58" y="494" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#16725a">Папка клиента</text>
+<text x="58" y="519" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">~/cp2-demo-work</text>
+<rect x="45" y="684" width="246" height="77" rx="10" fill="white" stroke="#16725a" stroke-width="1.6"/>
+<text x="58" y="711" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#16725a">rclone serve sftp</text>
+<text x="58" y="736" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">127.0.0.1:2022</text>
+<rect x="628" y="684" width="295" height="77" rx="10" fill="white" stroke="#16725a" stroke-width="1.6"/>
+<text x="641" y="711" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#16725a">SSHFS на хосте ВМ</text>
+<text x="641" y="736" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">/home/ubuntu/cp2-mount</text>
+<path d="M164 550 V682" fill="none" stroke="#16725a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fs)" marker-start="url(#fs)"/>
+<text x="179" y="616" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#16725a">чтение</text>
+<text x="179" y="638" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#16725a">и запись</text>
+<path d="M626 721 H293" fill="none" stroke="#16725a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fs)" marker-start="url(#fs)"/>
+<text x="366" y="691" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#16725a">SFTP через SSH -R</text>
+<text x="376" y="752" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#16725a">ВМ 22022 → Mac 2022</text>
+<path d="M995 643 V722 H925" fill="none" stroke="#16725a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fs)" marker-start="url(#fs)"/>
+<text x="1005" y="698" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#16725a">bind</text>
+<text x="1200" y="502" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#152c40">Что означает связь</text>
+<path d="M1202 535 H1242" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" marker-start="url(#api)"/>
+<text x="1254" y="541" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#152c40">запрос и ответ</text>
+<path d="M1202 568 H1242" fill="none" stroke="#16725a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#fs)" marker-start="url(#fs)"/>
+<text x="1254" y="574" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">файловый ввод-вывод</text>
+<path d="M1202 601 H1242" fill="none" stroke="#265c92" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#api)" stroke-dasharray="6 5"/>
+<text x="1254" y="607" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#152c40">по выбору backend</text>
+<text x="30" y="824" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#16725a">Жизненный цикл mount</text>
+<text x="278" y="824" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#152c40">Оператор открывает экспорт и SSH-туннель, монтирует SSHFS, затем запускает Compose.</text>
+<text x="278" y="849" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#152c40">После release файлы остаются на Mac. Остановку контейнеров и unmount выполняет оператор.</text>
+</svg>
