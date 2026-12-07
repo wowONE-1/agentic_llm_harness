@@ -1,6 +1,6 @@
 # Харнес v0
 
-Реализация: `runtime/harness.py`, функция `run`. Для небольших правок system prompt рекомендует точечную замену байтов через Python,
+Реализация: `services/harness/loop.py`, функция `run`. Для небольших правок system prompt рекомендует точечную замену байтов через Python,
 чтобы сохранить форматирование и завершающий перевод строки. Никакого планировщика,
 RAG, суммаризации памяти и субагентов. Модель предлагает действия, цикл выполняет
 их по очереди и возвращает результаты модели.
@@ -12,8 +12,8 @@ RAG, суммаризации памяти и субагентов. Модель
 | Остановка | Ответ без tool calls, cancel, MAX_STEPS (8), проверка бюджета 180 секунд |
 | Диспетчеризация | В `run` разрешены только ReadFile, WriteFile, RunCommand |
 | Ошибки тулов | Невалидный вызов → tool_error; ошибки sandbox возвращаются модели как JSON |
-| Исполнение | Callback из `Gateway.worker` вызывает HTTP `/v0/exec`; subprocess только в sandbox |
-| LLM-прокси | `runtime/llm.py:complete`, backend mock/openrouter из окружения |
+| Исполнение | Callback из `Gateway.worker` вызывает HTTP `/v0/exec` по Unix socket; subprocess работает в sandbox |
+| LLM-прокси | `services/llm_proxy/proxy.py:complete`, backend mock, replay, openrouter или record из окружения |
 | Трейс | `Gateway.emit`: JSONL с trace/session id, run id, seq, временем, usage и исходами |
 
 Ход хранится целиком: нельзя отрезать tool result от assistant tool call.
@@ -28,16 +28,11 @@ RAG, суммаризации памяти и субагентов. Модель
 Cancel немедленно посылается sandbox, но финал при ожидающем LLM может задержаться
 до возврата/таймаута HTTP-запроса. Строгие deadlines и отмена HTTP — дальнейшая работа.
 
-Менять пару можно без правки кода: `LLM_MODEL`, `MEMORY_TURNS`, `MAX_STEPS`.
-Для эксперимента возможны варианты одного харнеса: память 0 и 2 хода.
-Сравнение разных реализаций харнеса пока не реализовано. Выбор модели не сделан.
+Модель и настройки харнеса задаются переменными `LLM_BACKEND`, `LLM_MODEL`,
+`MEMORY_TURNS` и `MAX_STEPS`. `SYSTEM_SUFFIX` добавляет к системному сообщению
+настройку конкретной модели, например `/no_think` для Qwen3.
 
-Sandbox v0 — один заранее поднятый compose-контейнер. Объём /work 32 MiB,
-/tmp 16 MiB; CPU 0.5, RAM 128 MiB, PIDs 32, uid 10001, read-only root,
-cap-drop ALL, no-new-privileges. **Наличие настроек не заменяет тесты лимитов.**
-Файловые тулы проверяют relative path, выход через symlink, `.git` и `.runtime`.
-RunCommand может обойти файловые запреты внутри контейнера, использовать /proc
-и создавать новую process session. Это не окончательный security boundary:
-тест cancel проверяет обычное дерево в process group, не злонамеренный `setsid`.
-Перед ЧП2 нужны разделение supervisor и команды, защита служебных путей на уровне
-mount/прав и уничтожение всего sandbox при завершении сессии.
+В sandbox HTTP принимает supervisor. Он запускает workload с UID 10001,
+без внешней сети и доступа к сокету управления. При отмене supervisor завершает
+группу, затем забирает и уничтожает оставшихся потомков. Подробнее о границах,
+лимитах и хранении файлов в [ADR сандбокса](adr/002-sandbox.md) и [ADR монтирования](adr/005-mount.md).
