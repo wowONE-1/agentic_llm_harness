@@ -1,0 +1,98 @@
+services:
+  gateway: &gateway
+    build: &runtime_build
+      context: .
+      dockerfile: services/Dockerfile
+    command: [python, -m, services.gateway.app]
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8000}:8000"]
+    environment: &gateway-env
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:-dev-gateway-change-me}
+      LLM_BACKEND: ${LLM_BACKEND:-mock}
+      LLM_MODEL: ${LLM_MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      MEMORY_TURNS: ${MEMORY_TURNS:-2}
+      MAX_STEPS: ${MAX_STEPS:-8}
+      SYSTEM_SUFFIX: ${SYSTEM_SUFFIX:-}
+    volumes:
+      - ./baf:/app/baf:ro
+      - control:/control:ro
+    depends_on:
+      sandbox:
+        condition: service_healthy
+    read_only: true
+    stop_grace_period: 2s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /traces:size=32m,uid=10002,gid=10002,mode=0700
+      - /tmp:size=16m,uid=10002,gid=10002
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 64
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  # CI starts this gateway and its sandbox in a separate Compose project.
+  smoke:
+    <<: *gateway
+    profiles: [smoke]
+    ports: []
+    networks: [control]
+    environment:
+      <<: *gateway-env
+      LLM_BACKEND: replay
+      LLM_MODEL: ""
+      OPENROUTER_API_KEY: ""
+      SYSTEM_SUFFIX: ""
+
+  sandbox:
+    build: *runtime_build
+    command: [python, -m, services.sandbox_manager.supervisor]
+    user: "0:10002"
+    environment:
+      WORKDIR_MODE: ${WORKDIR_MODE:-ephemeral}
+      TMPDIR: /output
+    network_mode: none
+    read_only: true
+    stop_grace_period: 2s
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, KILL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - control:/control
+      - type: volume
+        source: ${WORKDIR_MODE:-ephemeral}
+        target: /work
+        volume:
+          nocopy: true
+    tmpfs:
+      - /scratch:size=16m,uid=10001,gid=10001,mode=0700
+      - /output:size=8m,uid=0,gid=10002,mode=0700
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    healthcheck:
+      test: [CMD, python, -c, "from services.http import unix_request; unix_request('/control/sandbox.sock', '/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+networks:
+  control:
+    internal: true
+volumes:
+  control: {}
+  ephemeral:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=32m,uid=10001,gid=10001,mode=0700
+  client:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${CLIENT_MOUNT:-/home/ubuntu/cp2-mount}
+      o: bind
