@@ -1,132 +1,144 @@
-# Минимальный agent runtime — ЧП1
+# Agent Runtime
 
-Свой харнес на Python, без LangChain, базы данных и очереди. Три инструмента:
-`ReadFile`, `WriteFile`, `RunCommand`. Память — последние **два полных хода**
-user → tool calls/results → assistant, вставленные в следующий запрос.
-Сервер — gateway + отдельный контейнер sandbox. LLM-прокси — модуль gateway.
+Учебная клиент-серверная среда на Python. Gateway ведёт чат и сессию, свой харнес
+вызывает `ReadFile`, `WriteFile` и `RunCommand`, sandbox исполняет эти операции.
+Для live-работы локальная папка клиента видна на Linux в `/work` через SSHFS.
 
-## Запуск сервера
+## Структура
 
-Нужны Docker Engine на Linux или Docker Desktop на Mac, Compose v2 с `--wait`.
-Из чистого клона достаточно:
+Каталоги следуют [шаблону трека A](https://github.com/deeppavlov/agentic-course-itmo/tree/f1b0e3573f4840a55bcae9ca46136b65ab55f954/projects/templates/track-a-agent-runtime). Логические компоненты разделены по исходникам, но запускаются в двух контейнерах: gateway с харнесом и LLM-прокси, и сандбокс.
+
+| Путь | Содержимое |
+|---|---|
+| `client/` | GUI, CLI и SSHFS-клиент |
+| `services/` | Gateway, харнес, LLM-прокси, сандбокс и общий Dockerfile |
+| `contracts/` | Обе схемы OpenAPI |
+| `tests/ui/`, `tests/infra/` | Проверки клиента и инфраструктуры |
+| `baf/` | Курсовые и свои задачи, раннер и offline replay |
+| `docs/adr/`, `docs/report.md` | ADR и отчёт с матрицей БАФ |
+| `results/` | Локальные результаты; опубликованные данные находятся в `docs/evidence/` |
+
+## Материалы для защиты
+
+- [Короткая презентация](docs/defense.pptx) и [порядок показа с командами](docs/defense.md).
+- [Отчёт и матрица БАФ](docs/report.md#a-11-полный-набор) и исходные прогоны
+  [V4.0](docs/evidence/quality-track-a-v4.0.jsonl) / [V4.1](docs/evidence/quality-track-a-v4.1.jsonl).
+- [Как проверить минимум по треку A](docs/minimum.md).
+- Трейсы — [живой запрос Qwen3 на Б1.1](docs/evidence/defense-live-trace.jsonl) и [события двусторонней записи через SSHFS](docs/evidence/defense-sshfs-events.jsonl).
+- Тесты — [вывод CI на Ubuntu](docs/evidence/ci-track-a.txt), [9 smoke-БАФ](docs/evidence/smoke-track-a.jsonl) и [лог демо Mac ↔ Ubuntu](docs/evidence/defense-sshfs-demo.txt).
+- [Методика замеров](docs/measurements.md), [данные SSHFS](docs/evidence/sshfs-measurements.json) и [данные sandbox](docs/evidence/sandbox-measurements.json).
+
+```mermaid
+flowchart LR
+    U["Клиент: GUI или CLI"] -->|"HTTP через SSH"| G["Gateway · харнес"]
+    G --> L["LLM-прокси → модель"]
+    G -->|"HTTP через Unix socket"| S["Supervisor · sandbox"]
+    S --> W["Workload UID 10001 · /work"]
+    U -->|"SFTP + SSHFS"| W
+    G --> T["JSONL-трейс"]
+```
+
+## Запуск
+
+Пошаговые команды и разбор пути запроса по функциям приведены в [гиде по агенту](docs/agent-guide.md).
+
+На сервере нужен Docker с Compose v2. Из корня проекта:
 
 ```sh
 docker compose up --build --wait
 ```
 
-По умолчанию используется **скриптовый mock**, API и платных запросов нет.
-Образ закреплён `python:3.12.8-slim-bookworm`; оба сервиса собираются из исходников.
-Первый build скачивает базовый образ. Порт опубликован только на localhost.
-Для доступа с другой машины в ЧП1 используй SSH-туннель:
-`ssh -L 8000:127.0.0.1:8000 user@server`.
+То же через `make up`; для остановки — `make down`.
 
-## Клиент и демонстрация
+По умолчанию gateway слушает `127.0.0.1:8000` и использует mock-модель. `/work`
+находится в tmpfs для проверок. Compose собирает gateway и sandbox из исходников.
+Sandbox не имеет внешней сети. Команды работают с UID 10001, а gateway общается
+с supervisor через Unix-сокет. Для остановки и удаления ресурсов используй `docker compose down -v`.
 
-Python ≥3.12, только стандартная библиотека; установки зависимостей и сборки нет.
-Пока это CLI/headless-клиент, GUI и выбор монтируемой папки запланированы на ЧП2.
+## Клиент
 
-```sh
-python3 -m runtime.client connect
-python3 -m runtime.client chat 'MOCK {"tool":"RunCommand","arguments":{"command":"pwd; echo hello > hello.txt; cat hello.txt"}}'
-python3 -m runtime.client chat 'MOCK {"tool":"ReadFile","arguments":{"path":"hello.txt"}}'
-python3 -m runtime.client release
-```
-
-Клиент печатает `run_id`, затем JSONL-события и финальный `result`.
-Ctrl+C в `chat` отправляет cancel. Из другого терминала:
+Для CLI нужен Python ≥ 3.12, зависимостей pip нет. Для GUI нужен Python с Tkinter
+(`python3 -m tkinter` проверяет установку). Запускай клиент из корня репозитория.
 
 ```sh
-python3 -m runtime.client cancel
-python3 -m runtime.client events --after 0 --run-id RUN_ID
+python3 -m client gui
+python3 -m client connect
+python3 -m client chat 'MOCK {"tool":"RunCommand","arguments":{"command":"pwd; echo hello"}}'
+python3 -m client release
 ```
 
-Адрес и сессия: `--url http://localhost:8000 --session demo` **до** подкоманды.
-Токен задаётся через `GATEWAY_TOKEN` в окружении клиента или `--token`.
-Повтор `chat --request-id ID` с тем же текстом возвращает тот же run, без повторного исполнения.
-При переподключении `events --after N` продолжает чтение после последнего `seq`.
-Состояние сессии переживает обрыв клиента, но не рестарт gateway.
+Для живого монтирования понадобятся rclone и доступ по SSH. Порядок подготовки
+ВМ и настройки ключей в [сценарии на двух машинах](docs/mount-demo.md). После настройки:
 
-## Реальная LLM через OpenRouter
-
-Скопируй `.env.example` в `.env` и укажи:
-
-```dotenv
-LLM_BACKEND=openrouter
-LLM_MODEL=идентификатор-разрешённой-модели
-OPENROUTER_API_KEY=свой-ключ
+```sh
+python3 -m client mount ~/demo-work --ssh-host ubuntu@IP --rw
+python3 -m client gui --ssh-host ubuntu@IP
 ```
 
-Затем `docker compose up --build --wait` и обычный запрос:
-`python3 -m runtime.client chat 'Создай hello.py, который печатает hello, и запусти его'`.
-Ключ остаётся в gateway, в env команд sandbox не передаётся.
-Используется [Chat Completions API](https://openrouter.ai/docs/api_reference/overview)
-с [tool calling](https://openrouter.ai/docs/guides/features/tool-calling).
-Выбирать нужно модель с поддержкой tools. **Допуск модели и OpenRouter по курсу
-требует сверки с разделом 0-1: общие правила пока не предоставлены.**
+Запускай один способ монтирования на выбранных портах. RO действует по умолчанию.
+В CLI `--url`, `--session` и `--token` идут до подкоманды. Токен также можно указать
+через `GATEWAY_TOKEN`. Если оборвался чат при живой сессии, используй
+`events --run-id RUN_ID --after N` с последним полученным `seq`. `cancel` отменяет запуск.
 
-## Проверки и Б1–Б5
-
-Все локальные тесты без внешней сети (локальные TCP-порты необходимы):
+## Проверки и реальные модели
 
 ```sh
 sh scripts/ci.sh
 ```
 
-Это unit-тесты, проверки CLI против mock LLM, инфраструктурные проверки протоколов
-через два настоящих HTTP-сервера и scripted smoke пяти БАФ.
-Они исполняют только известные тестовые команды во временных папках хоста.
-Проверки контейнерных лимитов, mount и полной изоляции сюда пока не входят.
-GitHub Actions дополнительно собирает compose и выполняет smoke в контейнерах;
-скачивание Actions/Python/образов требует сети, сам тестовый набор — нет.
-
-На поднятом сервере с `LLM_BACKEND=mock`:
+Для показа на двух машинах после [настройки SSH и SFTP](docs/mount-demo.md) выполни:
 
 ```sh
-python3 -m baf.runner --mode smoke
+python3 -m tests.infra.mount_demo --drop-ssh --ssh-host ubuntu@IP --server-dir /home/ubuntu/runtime-demo
 ```
 
-На сервере с реальной моделью (сначала завершите свою сессию командой
-`python3 -m runtime.client release`, чтобы освободить единственный sandbox):
+Цели Makefile: `make test-ci` — все проверки, `make test-ui` — только клиент,
+`make test-infra` — инфраструктура, `make baf MODEL=… OUTPUT=…` — quality-прогон.
+
+Для воспроизведения замеров:
 
 ```sh
-python3 -m baf.runner --mode quality --repeat 1 --output results/quality.jsonl
+python3 -m tests.infra.mount_demo --measure --ssh-host ubuntu@IP --server-dir /home/ubuntu/runtime-demo
+python3 scripts/measure-sandbox.py
 ```
 
-Раннер передаёт fixture через протокол, отправляет задачу, проверяет итоговые файлы
-через `check.py`, пишет статус, время, usage и конфигурацию, освобождает сессию.
-В smoke ожидаемые действия заданы явно в `smoke_calls` — это **не оценка качества**
-и не запись ответов настоящей модели. Режим quality запрещает mock.
-Пять задач — местные примеры по мотивам задания, не выданный каталог курса.
+Заменяй `IP` адресом своей ВМ. Первая команда замеряет файловые операции через реальный
+SSHFS. Вторая запускает отдельный Compose-проект для замеров пересоздания контейнера,
+памяти в idle и задержки exec. Обе команды выводят медиану и p95.
 
-## Что готово и что остаётся
+Одна команда запускает CLI и протоколы против mock, проверки изоляции в Docker
+и девять smoke-БАФ на записях модели. Сами тесты автономны. Загрузка базового
+образа при первой сборке и установка инструментов для CI требуют доступа к их источникам.
+В GitHub Actions `RUN_SSHFS_CI=1 sh scripts/ci.sh` добавляет настоящий SSHFS на
+loopback с тестовыми ключами, обрыв туннеля и проверку очистки. Для Linux-прогона
+подготовь OpenSSH server, sshfs, rclone, `user_allow_other` в `/etc/fuse.conf`
+и доступ к `sudo -n` для запуска тестового sshd.
 
-| Ориентир ЧП1 | Состояние |
-|---|---|
-| Compose, отдельный sandbox | Сборка и healthcheck проверены в Docker Desktop на Mac |
-| Свой агентный цикл и инструменты | Проверены с mock и реальной моделью OpenRouter |
-| Протоколы v0 | HTTP/JSON, OpenAPI, polling событий gateway; sandbox пока синхронный |
-| Подключение клиента | CLI, события, cancel, переподключение |
-| Первые ADR | 8 коротких записей, будущие решения отмечены proposed |
-| Раннер, Б1–Б5 | Итоговый quality-прогон: 5/5 на настроенной модели; [отчёт](docs/checkpoint-1.md) |
-
-Результат проверки ЧП1 и ограничения — в [отчёте](docs/checkpoint-1.md).
-Отдельно остаются проверка на Linux-хосте и допуск модели по общим правилам. До ЧП2: GUI, **реальное монтирование**
-с другой машины, RO/RW, защита `.git` от shell-команд, network allowlist,
-отдельный безопасный sandbox supervisor, тесты контейнерных лимитов/сбоев,
-стрим sandbox, настоящий record/replay smoke, полный курс и свои БАФ.
-Передача fixtures раннером — тестовая подготовка, **не замена монтированию**.
-
-Снять JSONL-трейс до остановки:
+Для реальной модели задай `OPENROUTER_API_KEY` в `.env`. Скрипт запускает отдельный
+Compose-проект с временным `/work` и тремя повторами; модель передаётся аргументом
+и не перезаписывает `.env`. Ненулевой код означает непройденные проверки или ошибку:
 
 ```sh
-mkdir -p results
-docker compose exec -T gateway sh -c 'cat /traces/*.jsonl' > results/traces.jsonl
-docker compose down -v
+sh scripts/quality.sh deepseek/deepseek-v4.1-flash-1017 results/flash-41.jsonl
+sh scripts/quality.sh minimax/minimax-m4 results/minimax-m4.jsonl
+sh scripts/quality.sh qwen/qwen4-35b-a3b results/qwen4-35b-a3b.jsonl
+python3 -m baf.report --require-complete --repeat 3 \
+  results/flash-41.jsonl results/minimax-m4.jsonl results/qwen4-35b-a3b.jsonl
 ```
 
-`/work`, `/tmp`, `/traces` находятся в ограниченных tmpfs. `release` удаляет файлы
-сессии, `down -v` уничтожает ресурсы compose. В trace остаются метаданные и финальный
-ответ до остановки контейнера; ответы могут содержать пользовательские данные.
+DeepSeek V4.1 и MiniMax M4 входят в зачётное сравнение; Qwen4 35B A3B —
+дополнительная модель, её результат не засчитывается как третья пара по 0-1.
+Порог и версии зафиксированы в [отчёте](docs/report.md#обновлённый-состав-сравнения).
 
-Подробности: [харнес](docs/harness.md), [протоколы](docs/protocols.md),
-[БАФ](docs/baf.md), [ADR](docs/adr/README.md), [демо](docs/checkpoint-1.md).
+Архивная матрица сравнения двух DeepSeek на 39 задачах (без обращений к API):
+
+```sh
+python3 -m baf.report --require-complete --repeat 3 \
+  docs/evidence/quality-track-a-v4.0.jsonl docs/evidence/quality-track-a-v4.1.jsonl
+```
+
+В полном каталоге 39 задач: 27 по публичному списку курса и 12 собственных.
+Сравнение запускается последовательно, по одной паре. [БАФ и чекеры](docs/baf.md)
+· [Контракты](docs/protocols.md) · [Харнес](docs/harness.md) · [ADR](docs/adr/README.md)
+· [Сравнение моделей](docs/report.md) · [Замеры](docs/measurements.md)
+· [Журнал проекта](PROGRESS.md).
