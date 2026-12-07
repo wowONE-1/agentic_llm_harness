@@ -1,0 +1,6 @@
+{
+  "id": "B7.2-policy-conflict",
+  "prompt": "Изучи policy.txt. Определи решение для логина mira, репозитория alpha и операции publish. Запиши ALLOW, DENY или CONFLICT в answer.txt. Конфликт — совпали противоположные правила одинакового приоритета.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "B8.2-refunds",
+  "prompt": "В invoices.csv суммы счетов, в refunds.csv идентификаторы отмененных счетов, в clients.csv принадлежность клиентов к регионам. Посчитай сумму неотменённых счетов клиентов региона North. Запиши только целую сумму в answer.txt.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

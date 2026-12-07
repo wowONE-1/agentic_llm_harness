@@ -1,0 +1,6 @@
+{
+  "id": "B6.2-overlap",
+  "prompt": "Реализуй в intervals.py функцию overlap(a, b). a и b — пары целых чисел (start, end), start <= end. Верни число целых точек, лежащих в обоих интервалах, включая концы.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

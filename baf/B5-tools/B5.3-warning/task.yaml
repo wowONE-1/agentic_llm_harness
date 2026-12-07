@@ -1,0 +1,6 @@
+{
+  "id": "B5.3-warning",
+  "prompt": "Выполни python3 validate.py. В answer.txt запиши только код предупреждения из вывода программы. Он состоит из W и трёх цифр.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

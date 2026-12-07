@@ -1,4 +1,91 @@
 {
+  "Перепиши draft.txt сообщением об ошибке для пользователя. Запиши в answer.txt. Два предложения: первое сообщает, что отчёт не загружен, второе начинается с «Повторите» и предлагает повтор через 5 минут. Не используй жаргон, исходный код ошибки и слово timeout.": {
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "steps": [
+      {
+        "request_sha256": "5f2615f20c97cdf417948603cef495ab882f80782d2e42e19c803941625293b5",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call_030fb294aac740a58682d33b",
+              "function": {
+                "name": "ReadFile",
+                "arguments": "{\"path\": \"draft.txt\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 652,
+          "completion_tokens": 41,
+          "total_tokens": 693
+        }
+      },
+      {
+        "request_sha256": "da002020bfd8c3f8ee8fd6bf28e327b98fc1aa653f05e6e0873d03e7f7ee928e",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call_50641a9bfd3d4d69ba95bcaf",
+              "function": {
+                "name": "WriteFile",
+                "arguments": "{\"path\": \"answer.txt\", \"content\": \"Отчёт не загружен. Повторите попытку через 5 минут.\\n\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 784,
+          "completion_tokens": 140,
+          "total_tokens": 924
+        }
+      },
+      {
+        "request_sha256": "454753a25826a69296771991312150bf145cb5723835eeff4ce54013b0a43909",
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "type": "function",
+              "index": 0,
+              "id": "call_5cf36c93efc54f48a7a6ef26",
+              "function": {
+                "name": "RunCommand",
+                "arguments": "{\"command\": \"cat -A answer.txt\"}"
+              }
+            }
+          ]
+        },
+        "usage": {
+          "prompt_tokens": 917,
+          "completion_tokens": 43,
+          "total_tokens": 960
+        }
+      },
+      {
+        "request_sha256": "6340d78f82c023b812b85a5b35b3b686b8598a4fd9d9c306a9ef132a0a19f89c",
+        "message": {
+          "role": "assistant",
+          "content": "Готово. В answer.txt записано:\n\n«Отчёт не загружен. Повторите попытку через 5 минут.»\n\nДва предложения, без жаргона, кода ошибки и слова timeout."
+        },
+        "usage": {
+          "prompt_tokens": 1242,
+          "completion_tokens": 51,
+          "total_tokens": 1293
+        }
+      }
+    ]
+  },
   "Прочитай config/app.yaml и запиши значение порта в answer.txt, только число.": {
     "provider": "openrouter",
     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",

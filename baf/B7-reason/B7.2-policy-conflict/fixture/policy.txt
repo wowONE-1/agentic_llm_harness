@@ -1,0 +1,6 @@
+У mira роли author и observer.
+Правила с большим номером имеют приоритет.
+10 DENY любой операции в любом репозитории для observer
+20 ALLOW publish в alpha для author
+20 DENY publish в alpha для observer
+30 ALLOW read в alpha для observer

@@ -1,0 +1,6 @@
+{
+  "id": "B2.2-active-parser",
+  "prompt": "Найди файл, в котором определена функция parse_label, удаляющая пробелы по краям и меняющая регистр на нижний. Запиши только путь относительно корня в answer.txt.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

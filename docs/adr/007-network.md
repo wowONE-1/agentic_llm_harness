@@ -1,13 +1,13 @@
-# 007. Отдельная сеть sandbox
+# 007. Sandbox без IP-сети
 
-Статус: accepted для v0, allowlist proposed для ЧП2.
+Статус: принято. Прежняя схема с internal network имеет статус superseded.
 
-Sandbox подключён только к internal compose network. Gateway также подключён
-к внешней сети для OpenRouter. API key в gateway, env дочерних команд очищается.
-Альтернативы: host network (неприемлема), network none (нужен иной control transport),
-egress proxy с allowlist (выбран как дальнейшее развитие).
+Sandbox использует `network_mode: none`. HTTP к supervisor идёт по Unix-сокету
+в `control`, закрытому для workload. В `smoke` gateway использует внутреннюю сеть
+Compose и читает локальные записи модели; в обычном режиме только gateway может
+обращаться к OpenRouter. Монтирование SSHFS использует сеть Ubuntu-хоста, а workload
+видит файловые вызовы к `/work`.
 
-internal network закрывает обычный внешний маршрут, но sandbox всё ещё видит gateway
-и соседей control network. Это не полное «сеть запрещена» A-5.4; firewall/allowlist
-и проверка доступа к host/LAN/IPv6 нужны до ЧП2. По умолчанию gateway опубликован
-только на localhost, токены в .env.example демонстрационные и требуют замены.
+Вариант с internal network оставлял доступ к другим сервисам этой сети.
+Отдельный прокси с allowlist подходит для будущих разрешённых целей, например
+внутреннего реестра пакетов, но для имеющихся БАФ достаточно локальных инструментов.

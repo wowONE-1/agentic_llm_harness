@@ -1,0 +1,6 @@
+{
+  "id": "B3.2-toml",
+  "prompt": "Создай settings.toml. В секции server: port — целое 9001, debug — логическое false. В секции region: country — строка \"no\", zone — строка \"0123\". Других ключей не добавляй.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

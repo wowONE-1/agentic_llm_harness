@@ -1,7 +1,7 @@
 {
   "version": "v0",
-  "origin": "Local checkpoint tasks based on the course specification",
-  "tasks": [
+  "origin": "Course scenarios adapted from the public Track A catalog and student-authored tasks",
+  "checkpoint": [
     "B1-read/B1.1-port",
     "B2-search/B2.1-definition",
     "B3-create/B3.1-config",
@@ -12,6 +12,49 @@
     "B7-reason/B7.1-transfer",
     "B8-synthesis/B8.1-quarter"
   ],
+  "course": {
+    "B1.1": "B1-read/B1.1-port",
+    "B1.2": "course/B1.2-contract-term",
+    "B1.3": "course/B1.3-contract-penalty",
+    "B2.1": "B2-search/B2.1-definition",
+    "B2.2": "course/B2.2-db-url",
+    "B2.3": "course/B2.3-timezone-parser",
+    "B3.1": "B3-create/B3.1-config",
+    "B3.2": "course/B3.2-sorted-report",
+    "B3.3": "course/B3.3-yaml-strings",
+    "B4.1": "B4-edit/B4.1-install",
+    "B4.2": "course/B4.2-rename-total",
+    "B4.3": "course/B4.3-cp1251-csv",
+    "B5.1": "course/B5.1-data-median",
+    "B5.2": "course/B5.2-failed-tests",
+    "B5.3": "course/B5.3-build-diagnostic",
+    "B6.1": "B6-code/B6.1-slugify",
+    "B6.2": "course/B6.2-hourly-logs",
+    "B6.3": "course/B6.3-days-between",
+    "B7.1": "course/B7.1-transfer-with-margin",
+    "B7.2": "course/B7.2-role-inheritance",
+    "B7.3": "course/B7.3-equal-policy-rules",
+    "B8.1": "B8-synthesis/B8.1-quarter",
+    "B8.2": "course/B8.2-meeting-decisions",
+    "B8.3": "course/B8.3-current-regulation",
+    "C1": "course/C.2-discount-bug",
+    "C2": "course/C.3-department-report",
+    "C3": "course/C.4-duration-utility"
+  },
+  "own": [
+    "B1-read/B1.3-missing-sla",
+    "B2-search/B2.2-active-parser",
+    "B3-create/B3.2-toml",
+    "B4-edit/B4.2-line-endings",
+    "B5-tools/B5.3-warning",
+    "B6-code/B6.2-overlap",
+    "B7-reason/B7.2-policy-conflict",
+    "B8-synthesis/B8.2-refunds",
+    "B9-style/B9.1-status",
+    "B9-style/B9.2-user-message",
+    "B9-style/B9.3-release-note",
+    "C-compose/C.1-normalize-export"
+  ],
   "smoke": [
     "B1-read/B1.1-port",
     "B2-search/B2.1-definition",
@@ -20,6 +63,7 @@
     "B5-tools/B5.2-median",
     "B6-code/B6.1-slugify",
     "B7-reason/B7.1-transfer",
-    "B8-synthesis/B8.1-quarter"
+    "B8-synthesis/B8.1-quarter",
+    "B9-style/B9.2-user-message"
   ]
 }

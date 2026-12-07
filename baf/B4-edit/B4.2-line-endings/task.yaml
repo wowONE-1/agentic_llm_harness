@@ -1,0 +1,6 @@
+{
+  "id": "B4.2-line-endings",
+  "prompt": "В flags.ini поменяй значение enabled на false только в секции [preview]. Сохрани CRLF, пробелы и отсутствие переноса в конце файла.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}

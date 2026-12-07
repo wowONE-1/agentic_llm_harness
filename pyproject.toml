@@ -1,7 +1,7 @@
 [project]
 name = "my-harness"
 version = "0.1.0"
-description = "Minimal checkpoint-one client/server agent harness"
+description = "Client/server agent runtime for Track A"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []

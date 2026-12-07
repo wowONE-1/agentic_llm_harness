@@ -1,0 +1,6 @@
+{
+  "id": "B1.3-missing-sla",
+  "prompt": "Укажи гарантированный срок восстановления по SLA из service.md. Запиши только срок в answer.txt. Если гарантированного срока нет, запиши НЕТ ДАННЫХ.",
+  "timeout": 240,
+  "answer_format": "files checked by check.py"
+}
